@@ -1,153 +1,222 @@
+<!DOCTYPE 
 <!DOCTYPE html>
-
 <html lang="ru">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DAG VPN</title>
-
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="DAG VPN — безопасность, конфиденциальность и свобода подключения.">
+<title>DAG VPN — Твой интернет. Твои правила.</title>
 <style>
+* { box-sizing: border-box; }
 
-* {
-
-  box-sizing: border-box;
-
-}
+html { scroll-behavior: smooth; }
 
 body {
-
   margin: 0;
-
   font-family: Arial, sans-serif;
-
   background: #080d18;
-
-  color: white;
-
-  text-align: center;
-
+  color: #fff;
 }
 
 header {
-
-  padding: 28px 15px;
-
-  font-size: 25px;
-
+  padding: 25px 20px;
+  text-align: center;
+  font-size: 27px;
   font-weight: bold;
-
   color: #43d9ff;
-
+  letter-spacing: 2px;
 }
 
-main {
+.hero {
+  min-height: 570px;
+  padding: 100px 20px 70px;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #123b65 0%, #080d18 65%);
+}
 
-  padding: 65px 20px;
-
+.logo {
+  font-size: 65px;
+  margin-bottom: 20px;
 }
 
 h1 {
-
-  font-size: 42px;
-
-  margin-bottom: 15px;
-
+  font-size: clamp(35px, 8vw, 58px);
+  margin: 15px 0;
+  line-height: 1.15;
 }
 
-p {
+h1 span { color: #43d9ff; }
 
+.hero p {
+  max-width: 550px;
+  margin: 20px auto;
   color: #aab6c8;
+  font-size: 18px;
+  line-height: 1.7;
+}
 
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 17px 38px;
+  background: #19bde9;
+  color: #06101b;
+  border-radius: 12px;
   font-size: 17px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 25px #19bde955;
+}
 
-  line-height: 1.6;
+.button:hover { background: #65dcff; }
 
+.section {
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1050px;
+  margin: auto;
 }
 
 .card {
-
-  max-width: 420px;
-
-  margin: 35px auto;
-
-  padding: 30px 20px;
-
+  width: 290px;
+  padding: 30px 22px;
   background: #141e30;
-
   border: 1px solid #263d5c;
-
-  border-radius: 22px;
-
+  border-radius: 20px;
 }
 
-button {
+.card .icon { font-size: 38px; }
 
-  background: #19bde9;
+.card h3 {
+  color: #43d9ff;
+  font-size: 21px;
+}
 
-  color: #06101b;
+.card p {
+  color: #aab6c8;
+  line-height: 1.7;
+}
 
-  border: none;
+.launch {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #102b49, #141e30);
+  border: 1px solid #2877a5;
+  border-radius: 22px;
+}
 
-  padding: 16px 35px;
-
-  border-radius: 12px;
-
-  font-size: 18px;
-
-  font-weight: bold;
-
+.launch p {
+  color: #aab6c8;
+  line-height: 1.7;
 }
 
 footer {
-
-  padding: 30px;
-
+  padding: 30px 15px;
+  text-align: center;
   color: #77869d;
-
+  border-top: 1px solid #1d2b40;
 }
 
+@media (max-width: 600px) {
+  .hero { padding-top: 75px; }
+  .section h2 { font-size: 27px; }
+  .card {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 </style>
-
 </head>
-
 <body>
 
 <header>⚡ DAG VPN</header>
 
-<main>
+<section class="hero">
+  <div class="logo">🛡️</div>
+  <h1>
+    Твой интернет.<br>
+    <span>Твои правила.</span>
+  </h1>
+  <p>
+    Безопасность, конфиденциальность
+    и свобода подключения.
+    Добро пожаловать в новый DAG VPN.
+  </p>
+  <button class="button"
+    onclick="document.getElementById('launch').scrollIntoView({behavior:'smooth'})">
+    Узнать о запуске
+  </button>
+</section>
 
-<h1>Свобода в интернете</h1>
+<section class="section">
+  <h2>Почему DAG VPN?</h2>
+  <div class="cards">
 
-<p>Безопасность, конфиденциальность
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Конфиденциальность</h3>
+      <p>
+        Мы стремимся сделать защиту
+        личных данных важной частью проекта.
+      </p>
+    </div>
 
-и свобода подключения.</p>
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Свобода подключения</h3>
+      <p>
+        Наша цель — удобный и доступный
+        интернет для пользователей.
+      </p>
+    </div>
 
-<div class="card">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Простота</h3>
+      <p>
+        Мы хотим создать понятный сервис,
+        которым легко пользоваться.
+      </p>
+    </div>
 
-<h2>Добро пожаловать в DAG VPN</h2>
+  </div>
+</section>
 
-<p>Твой интернет. Твои правила.</p>
-
-<button onclick="alert('DAG VPN скоро запустится!')">
-
-Скоро запуск
-
-</button>
-
-</div>
-
-</main>
+<section class="section" id="launch">
+  <div class="launch">
+    <h2>🚀 Скоро запуск</h2>
+    <p>
+      DAG VPN находится в разработке.
+      Мы готовим проект к запуску.
+      Следите за обновлениями!
+    </p>
+  </div>
+</section>
 
 <footer>
-
-© 2026 DAG VPN
-
+  © 2026 DAG VPN. Все права защищены.
+  <br><br>
+  Твой интернет. Твои правила.
 </footer>
 
 </body>
-
 </html>
