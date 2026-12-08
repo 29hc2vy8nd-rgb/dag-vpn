@@ -1,221 +1,259 @@
-<!DOCTYPE 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="#071426">
 <meta name="description" content="DAG VPN — безопасность, конфиденциальность и свобода подключения.">
 <title>DAG VPN — Твой интернет. Твои правила.</title>
-<style>
-* { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
-  background: #080d18;
-  color: #fff;
+  background: #071426;
+  color: #ffffff;
+  line-height: 1.6;
 }
 
 header {
-  padding: 25px 20px;
-  text-align: center;
-  font-size: 27px;
-  font-weight: bold;
-  color: #43d9ff;
-  letter-spacing: 2px;
-}
-
-.hero {
-  min-height: 570px;
-  padding: 100px 20px 70px;
-  text-align: center;
-  background: radial-gradient(ellipse at top, #123b65 0%, #080d18 65%);
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #18334e;
 }
 
 .logo {
-  font-size: 65px;
-  margin-bottom: 20px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #38c9ff;
 }
 
-h1 {
-  font-size: clamp(35px, 8vw, 58px);
-  margin: 15px 0;
-  line-height: 1.15;
+.logo span {
+  color: white;
 }
 
-h1 span { color: #43d9ff; }
+.hero {
+  text-align: center;
+  padding: 95px 20px 85px;
+  background: linear-gradient(180deg, #102d4b, #071426);
+}
+
+.hero-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #38c9ff;
+}
 
 .hero p {
-  max-width: 550px;
-  margin: 20px auto;
-  color: #aab6c8;
-  font-size: 18px;
-  line-height: 1.7;
+  color: #b6c8d9;
+  font-size: 17px;
+  max-width: 600px;
+  margin: 0 auto 30px;
 }
 
 .button {
   display: inline-block;
-  margin-top: 25px;
-  padding: 17px 38px;
-  background: #19bde9;
-  color: #06101b;
-  border-radius: 12px;
-  font-size: 17px;
+  background: #16b9ed;
+  color: #041525;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 9px;
   font-weight: bold;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 0 25px #19bde955;
+  transition: 0.2s;
 }
 
-.button:hover { background: #65dcff; }
+.button:hover {
+  background: #64d9ff;
+  transform: translateY(-2px);
+}
 
-.section {
-  padding: 65px 20px;
+.telegram-button {
+  background: #229ed9;
+  color: white;
+}
+
+.telegram-button:hover {
+  background: #48b9ef;
+}
+
+section {
+  padding: 65px 8%;
   text-align: center;
 }
 
-.section h2 {
-  font-size: 32px;
-  margin-bottom: 35px;
+section h2 {
+  font-size: 30px;
+  margin-bottom: 30px;
 }
 
-.cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
-  max-width: 1050px;
-  margin: auto;
 }
 
 .card {
-  width: 290px;
-  padding: 30px 22px;
-  background: #141e30;
-  border: 1px solid #263d5c;
-  border-radius: 20px;
+  background: #10243a;
+  border: 1px solid #1b4564;
+  border-radius: 15px;
+  padding: 28px 20px;
 }
 
-.card .icon { font-size: 38px; }
+.card .icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
 
 .card h3 {
-  color: #43d9ff;
-  font-size: 21px;
+  color: #38c9ff;
+  margin-bottom: 10px;
 }
 
 .card p {
-  color: #aab6c8;
-  line-height: 1.7;
+  color: #b6c8d9;
 }
 
 .launch {
-  max-width: 650px;
-  margin: 20px auto;
-  padding: 40px 20px;
-  background: linear-gradient(135deg, #102b49, #141e30);
-  border: 1px solid #2877a5;
-  border-radius: 22px;
+  background: #0c2036;
 }
 
 .launch p {
-  color: #aab6c8;
-  line-height: 1.7;
+  color: #b6c8d9;
+  margin-bottom: 25px;
+}
+
+.contact {
+  background: #071426;
+}
+
+.contact p {
+  color: #b6c8d9;
+  margin-bottom: 25px;
 }
 
 footer {
-  padding: 30px 15px;
   text-align: center;
-  color: #77869d;
-  border-top: 1px solid #1d2b40;
+  padding: 25px;
+  border-top: 1px solid #18334e;
+  color: #8198ad;
+  font-size: 14px;
 }
 
 @media (max-width: 600px) {
-  .hero { padding-top: 75px; }
-  .section h2 { font-size: 27px; }
-  .card {
-    width: 100%;
-    max-width: 350px;
+  .hero h1 {
+    font-size: 32px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  header {
+    padding: 18px 6%;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<header>⚡ DAG VPN</header>
+<header>
+  <div class="logo">⚡ DAG <span>VPN</span></div>
+</header>
 
-<section class="hero">
-  <div class="logo">🛡️</div>
-  <h1>
-    Твой интернет.<br>
-    <span>Твои правила.</span>
-  </h1>
+<main>
+
+<div class="hero">
+  <div class="hero-icon">🛡️</div>
+  <h1>Твой интернет.<br><span>Твои правила.</span></h1>
   <p>
-    Безопасность, конфиденциальность
-    и свобода подключения.
-    Добро пожаловать в новый DAG VPN.
+    DAG VPN — проект, созданный с идеей безопасности,
+    конфиденциальности и свободы подключения.
   </p>
-  <button class="button"
-    onclick="document.getElementById('launch').scrollIntoView({behavior:'smooth'})">
-    Узнать о запуске
-  </button>
-</section>
+  <a href="#launch" class="button">Узнать о запуске</a>
+</div>
 
-<section class="section">
+<section>
   <h2>Почему DAG VPN?</h2>
-  <div class="cards">
+
+  <div class="features">
 
     <div class="card">
       <div class="icon">🔒</div>
       <h3>Конфиденциальность</h3>
-      <p>
-        Мы стремимся сделать защиту
-        личных данных важной частью проекта.
-      </p>
+      <p>Мы стремимся сделать защиту личных данных важной частью проекта.</p>
     </div>
 
     <div class="card">
-      <div class="icon">🌐</div>
+      <div class="icon">🌍</div>
       <h3>Свобода подключения</h3>
-      <p>
-        Наша цель — удобный и доступный
-        интернет для пользователей.
-      </p>
+      <p>Наша цель — удобный и безопасный доступ к интернету.</p>
     </div>
 
     <div class="card">
       <div class="icon">⚡</div>
       <h3>Простота</h3>
-      <p>
-        Мы хотим создать понятный сервис,
-        которым легко пользоваться.
-      </p>
+      <p>Понятный интерфейс и удобство использования.</p>
     </div>
 
   </div>
 </section>
 
-<section class="section" id="launch">
-  <div class="launch">
-    <h2>🚀 Скоро запуск</h2>
-    <p>
-      DAG VPN находится в разработке.
-      Мы готовим проект к запуску.
-      Следите за обновлениями!
-    </p>
-  </div>
+<section class="launch" id="launch">
+  <h2>🚀 Скоро запуск</h2>
+  <p>
+    DAG VPN находится в разработке.
+    Следи за новостями проекта!
+  </p>
+  <a href="https://t.me/pupsik_580"
+     class="button telegram-button"
+     target="_blank"
+     rel="noopener noreferrer">
+    Новости в Telegram
+  </a>
 </section>
+
+<section class="contact">
+  <h2>Связаться с нами</h2>
+  <p>
+    Есть вопрос или предложение?
+    Напиши команде DAG VPN в Telegram.
+  </p>
+
+  <a href="https://t.me/pupsik_580"
+     class="button telegram-button"
+     target="_blank"
+     rel="noopener noreferrer">
+    ✈ Связаться через Telegram
+  </a>
+</section>
+
+</main>
 
 <footer>
   © 2026 DAG VPN. Все права защищены.
-  <br><br>
-  Твой интернет. Твои правила.
+  <br>
+  Проект находится в разработке.
 </footer>
 
 </body>
