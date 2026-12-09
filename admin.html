@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>DAG VPN — Admin Panel</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+padding:24px 16px;
+background:#071426;
+color:white;
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+.container{max-width:600px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:800;color:#58a6ff}
+.tag{color:#8ba8c9;font-size:12px}
+h1{font-size:27px;margin-top:35px}
+.subtitle{color:#91a9c5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+background:#102944;
+border:1px solid #244467;
+border-radius:17px;
+padding:20px;
+}
+.number{font-size:32px;color:#59a9ff;font-weight:800}
+.small{font-size:12px;color:#a8bdd5}
+.section{margin-top:30px}
+.section h2{font-size:19px}
+input{
+width:100%;
+padding:15px;
+margin:8px 0;
+border:1px solid #294968;
+border-radius:12px;
+background:#102944;
+color:white;
+font-size:16px;
+}
+button{
+padding:15px;
+border:0;
+border-radius:12px;
+background:#2785ff;
+color:white;
+font-weight:700;
+font-size:15px;
+cursor:pointer;
+}
+.add{width:100%;margin-top:8px}
+.user{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-top:10px;
+padding:14px;
+background:#102944;
+border:1px solid #244467;
+border-radius:12px;
+}
+.delete{background:#d94b59;padding:10px}
+.notice{
+margin-top:25px;
+padding:15px;
+background:#102944;
+border-radius:12px;
+color:#a8bdd5;
+font-size:13px;
+line-height:1.5;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<div>
+<div class="logo">⚡ DAG VPN</div>
+<div class="tag">ADMINISTRATION PANEL</div>
+</div>
+<div>🛡️</div>
+</header>
+
+<h1>Панель администратора</h1>
+<p class="subtitle">Управление пользователями DAG VPN</p>
+
+<div class="stats">
+<div class="card">
+<div class="number" id="count">0</div>
+<div class="small">Пользователей в демо-списке</div>
+</div>
+<div class="card">
+<div class="number">50</div>
+<div class="small">Максимальный лимит</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Добавить пользователя</h2>
+<input id="username" type="text" placeholder="Имя пользователя">
+<button class="add" onclick="addUser()">+ Добавить</button>
+</div>
+
+<div class="section">
+<h2>Список пользователей</h2>
+<div id="users">
+<p class="subtitle">Пока пользователей нет.</p>
+</div>
+</div>
+
+<div class="notice">
+⚠️ Это демонстрационная панель. Она не подключена к VPN-серверу, не создаёт ключи WireGuard и не управляет реальными подключениями. Не вводи реальные личные данные.
+</div>
+
+</div>
+
+<script>
+let users=[];
+
+function update(){
+document.getElementById("count").textContent=users.length;
+const box=document.getElementById("users");
+
+if(users.length===0){
+box.innerHTML='<p class="subtitle">Пока пользователей нет.</p>';
+return;
+}
+
+box.innerHTML="";
+
+users.forEach((name,index)=>{
+const item=document.createElement("div");
+item.className="user";
+
+const label=document.createElement("span");
+label.textContent=(index+1)+". "+name;
+
+const button=document.createElement("button");
+button.className="delete";
+button.textContent="Удалить";
+button.onclick=()=>deleteUser(index);
+
+item.append(label,button);
+box.appendChild(item);
+});
+}
+
+function addUser(){
+const field=document.getElementById("username");
+const name=field.value.trim();
+
+if(!name){
+alert("Введи имя пользователя");
+return;
+}
+
+if(users.length>=50){
+alert("Достигнут лимит 50 пользователей");
+return;
+}
+
+users.push(name);
+field.value="";
+update();
+}
+
+function deleteUser(index){
+users.splice(index,1);
+update();
+}
+
+update();
+</script>
+</body>
+</html>
